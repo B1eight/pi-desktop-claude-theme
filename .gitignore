@@ -18,6 +18,7 @@ Thumbs.db
 /.local/
 /backups/
 /design-baselines/
+/audit/
 
 # 本机维护规格与底线门禁脚本（公开仓库仅保留插件主体与构建链）
 /docs/

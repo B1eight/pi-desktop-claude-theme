@@ -12,7 +12,7 @@
 
 ## 说明
 
-- **轻量兼容**：面向 PI-Desktop **0.23.0**（清单声明 `>= 0.20.1`），以宿主原生主题变量为主，保持轻量并兼容宿主交互；支持 `prefers-reduced-motion`、`prefers-contrast: more` 与 `forced-colors: active`。
+- **轻量兼容**：面向 PI-Desktop **0.24.0**（清单声明 `>= 0.20.1`），以宿主原生主题变量为主，保持轻量并兼容宿主交互；支持 `prefers-reduced-motion`、`prefers-contrast: more` 与 `forced-colors: active`。
 - **零依赖字体**：不内嵌字体、不联网请求。正文优先使用本机已安装的开源衬线（`Source Serif 4` / `Newsreader` / `Literata` 与 `Noto Serif SC` / `Source Han Serif SC`），未安装时自动回落至系统衬线。
 
 ## 构建

@@ -22,6 +22,12 @@ export function parseRules(css) {
   while (i < css.length) {
     while (/\s/.test(css[i] || '') && i < css.length) i++;
     if (i === css.length) break;
+    if (css.startsWith('/*', i)) {
+      const end = css.indexOf('*/', i + 2);
+      if (end < 0) throw Error('Unterminated CSS comment');
+      i = end + 2;
+      continue;
+    }
     const start = i; let quote = '', depth = 0;
     for (; i < css.length; i++) {
       const c = css[i];
@@ -50,20 +56,11 @@ export function parseRules(css) {
 }
 
 export function compact(css) {
-  const flat = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').trim();
-  let result = '', quote = '';
-  for (let i = 0; i < flat.length; i++) {
-    const c = flat[i];
-    if (c === '\\') { result += c + (flat[++i] || ''); continue; }
-    if (quote) { result += c; if (c === quote) quote = ''; continue; }
-    if (c === '"' || c === "'") { quote = c; result += c; continue; }
-    // Never remove the descendant space BEFORE a pseudo-class colon.
-    if (c === ',') result = result.trimEnd();
-    if (c === '}' && result.endsWith(';')) result = result.slice(0, -1);
-    result += c;
-    if (c === ':' || c === ',' || c === '(') while (flat[i + 1] === ' ') i++;
-  }
-  return result;
+  // Drop inter-rule trivia. Never tokenize declaration values: even /*...*/
+  // inside an unquoted URL can be part of the resource name.
+  return parseRules(css).map(({prelude,body}) =>
+    `${prelude}{${/^@(?:media|container|supports)\b/.test(prelude) ? compact(body) : body}}`
+  ).join('');
 }
 
 // Every nested child contains an explicit &, with exactly ONE parent selector.

@@ -88,7 +88,7 @@ __SCOPE__ .composer-input:focus-visible { outline: none; }
     --ct-field-focus-outline: var(--ct-focus-accent);
     --ct-field-focus-shadow: none;
   }
-  __SCOPE__ :is(.settings-search-wrap, .service-chooser-search, .provider-service-search, .model-default-search):focus-within,
+  __SCOPE__ :is(.settings-search-wrap, .service-chooser-search, .provider-service-search, .model-default-search, .provider-models-search-wrap, .provider-chosen-search-wrap):focus-within,
   __SCOPE__ :is(.field-input, .field-textarea, .field-select):focus:not(:disabled, [aria-disabled="true"], [readonly], [aria-invalid="true"], .scheduled-instruction-input) {
     outline: 2px solid var(--ct-focus-accent);
     outline-offset: 2px;
@@ -112,7 +112,6 @@ __SCOPE__ .composer-input:focus-visible { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   __SCOPE__ .composer-shell { transition: none; }
-  __SCOPE__ .thread-item-status.running::before { animation: none; }
 }
 @media (forced-colors: active) {
   __SCOPE__ {
@@ -129,7 +128,7 @@ __SCOPE__ .composer-input:focus-visible { outline: none; }
     border: 1px solid CanvasText;
     box-shadow: none;
   }
-  __SCOPE__ :is(.settings-search-wrap, .service-chooser-search, .provider-service-search, .model-default-search):focus-within,
+  __SCOPE__ :is(.settings-search-wrap, .service-chooser-search, .provider-service-search, .model-default-search, .provider-models-search-wrap, .provider-chosen-search-wrap):focus-within,
   __SCOPE__ :is(.field-input, .field-textarea, .field-select):focus:not(:disabled, [aria-disabled="true"], [readonly], .scheduled-instruction-input) {
     outline: 2px solid Highlight;
     outline-offset: 2px;

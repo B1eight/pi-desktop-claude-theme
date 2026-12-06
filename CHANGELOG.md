@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+- **浅/深色轻表面与内嵌卡片层次修复**：新增 `--ct-tile`（浅/深 `3.5%` 柔和叠色）驱动 `--ds-tile`，恢复对话底部用量胶囊（`.turn-usage-capsule`）及无边框轻表面的可辨底色，消除浅色白底上的隐身割裂感；为对话流中的「本轮改动」卡片（`.turn-changes-card`）与非输入区直属 `.asktool-card` 补齐 `1px` 细边框。
+- **高对比与强制色焦点修复**：将「模型列表」与「已选模型」搜索外壳（`.provider-models-search-wrap`、`.provider-chosen-search-wrap`）纳入 `prefers-contrast: more` 与 `forced-colors: active` 的外层 `2px` 焦点框规则，解决 Windows 对比主题下键盘聚焦框消失的问题。
+- **CSS 构建编译器加固与冗余清理**：修复 `compact()`、`mergeAdjacent()` 与 `compressResidual()` 在引号内容、无引号 URL、非容错选择器合并及 `@container` 条件前导上的 4 处边界缺陷；清理与宿主 `0.24.0` 完全等价或被宿主 `!important` 覆盖的冗余覆写规则。
+
 ## 1.2.1
 
 - **复合搜索框单边框修复**：排除「添加 AI 服务」等包裹型搜索框（`.service-chooser-search`、`.provider-service-search`、`.model-default-search`）与 `.scheduled-instruction-input` 的内层输入聚焦阴影，外层搜索框统一为克制的 1px 中性描边（同步覆写高对比度与强制色模式）。

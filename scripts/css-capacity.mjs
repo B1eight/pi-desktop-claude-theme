@@ -24,8 +24,10 @@ export function mergeAdjacent(css){
    const r={...raw};
    if(!/^@keyframes\s/.test(r.prelude)&&r.body.includes('{'))r.body=walk(r.body,[...context,r.prelude]);
    const prev=out.at(-1),leaf=!r.body.includes('{')&&!r.prelude.startsWith('@');
-   // Selector lists remain leaves. Vendor pseudo-elements must stay independent.
-   const safe=leaf&&prev&&!prev.body.includes('{')&&!prev.prelude.startsWith('@')&&prev.body===r.body&&!/::-(?:webkit|moz|ms)-/.test(prev.prelude+r.prelude);
+   // An ordinary selector list is unforgiving. Only union literal class
+   // descendants; an unsupported pseudo must not invalidate its neighbour.
+   const simple=s=>splitSelectors(s).every(arm=>/^&(?: \.[A-Za-z_][\w-]*)*$/.test(arm));
+   const safe=leaf&&prev&&!prev.body.includes('{')&&prev.body===r.body&&simple(prev.prelude)&&simple(r.prelude);
    if(safe){merges.push({context,first:prev.prelude,second:r.prelude,declarations:r.body});prev.prelude+=','+r.prelude;}
    else out.push(r);
   }
@@ -38,7 +40,7 @@ export function mergeAdjacent(css){
 export function compressResidual(css){
  let removed=0;
  function selector(s){let out='',quote='';for(let i=0;i<s.length;i++){const c=s[i];if(c==='\\'){out+=c+(s[++i]||'');continue;}if(quote){out+=c;if(c===quote)quote='';continue;}if(c==='"'||c==="'"){quote=c;out+=c;continue;}out+=c;if(c===','){while(/\s/.test(s[i+1]||'')&&i+1<s.length){i++;removed++;}}}return out;}
- function walk(text){return parseRules(text).map(r=>`${selector(r.prelude)}{${r.body.includes('{')&&!/^@keyframes\s/.test(r.prelude)?walk(r.body):r.body}}`).join('');}
+ function walk(text){return parseRules(text).map(r=>`${r.prelude.startsWith('@')?r.prelude:selector(r.prelude)}{${r.body.includes('{')&&!/^@keyframes\s/.test(r.prelude)?walk(r.body):r.body}}`).join('');}
  return {css:walk(css),removed};
 }
 // Structural proof: full selectors, condition order and declaration text retained.

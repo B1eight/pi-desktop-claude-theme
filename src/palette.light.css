@@ -15,6 +15,7 @@ __SCOPE__ {
   --ct-line: #0b0b0b1a;
   --ct-line-subtle: #0b0b0b0f;
   --ct-line-strong: #0b0b0b33;
+  --ct-tile: rgb(11 11 11 / 3.5%);
   --ct-hover: #0b0b0b0d;
   --ct-selected: #0b0b0b1a;
   --ct-ghost-hover: rgb(11 11 11 / 5%);

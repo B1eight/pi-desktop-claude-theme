@@ -67,7 +67,7 @@ __SCOPE__ {
   --ds-error: var(--ct-bad);
   --ds-info: var(--ct-info);
   --ds-purple: var(--ct-purple);
-  --ds-tile: var(--ct-panel);
+  --ds-tile: var(--ct-tile);
   --ds-tile-border: var(--ct-line);
   --ds-tile-hover: var(--ct-hover);
   --ds-tile-deep: var(--ct-inset);
@@ -122,9 +122,7 @@ __SCOPE__ .empty-hero h1 {
 
 /* Only the existing editor shell gets the strong fill, not the bottom dock. */
 __SCOPE__ .composer-shell {
-  position: relative;
   background: var(--ct-editor);
-  box-shadow: var(--ds-shadow-composer);
 }
 /* The standard editor shows focus via its caret, not a ring around the card.
  * High-contrast outlines are handled with the other accessibility rules. */
@@ -139,8 +137,6 @@ __SCOPE__ :is(.composer-input, .composer-placeholder) {
   line-height: var(--ct-leading-ui);
 }
 __SCOPE__ .composer-placeholder {
-  color: var(--ct-muted);
-  opacity: 1;
   animation: none;
 }
 __SCOPE__ .composer-toolbar { padding: 4px 10px 10px; }
@@ -153,13 +149,13 @@ __SCOPE__ .composer-toolbar :is(.composer-model-thinking-chip, .composer-mode-ch
   border-color: transparent;
   border-radius: var(--ct-r-control);
 }
-__SCOPE__ .composer-toolbar :is(.composer-model-thinking-chip, .composer-mode-chip, .mode-chip) {
+__SCOPE__ .composer-toolbar .composer-mode-chip {
   color: var(--ct-secondary);
 }
 __SCOPE__ .composer-toolbar :is(.composer-model-thinking-chip, .composer-mode-chip, .mode-chip, .context-inspector-trigger):hover:not(:disabled, [aria-disabled="true"]) {
   background-color: var(--ct-ghost-hover);
 }
-__SCOPE__ .composer-toolbar :is(.composer-model-thinking-chip, .composer-mode-chip, .mode-chip):hover:not(:disabled, [aria-disabled="true"]) {
+__SCOPE__ .composer-toolbar .composer-mode-chip:hover:not(:disabled, [aria-disabled="true"]) {
   color: var(--ct-ink);
 }
 __SCOPE__ .composer-toolbar :is(.composer-mode-chip-label, .mode-chip > span) {

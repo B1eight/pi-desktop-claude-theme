@@ -54,9 +54,6 @@ __SCOPE__ :is(.context-menu-item, .home-project-switcher-item, .composer-plus-it
 __SCOPE__ :is(.settings-shell, .settings-shell-full, .plugins-page) {
   background-color: var(--ct-canvas);
 }
-__SCOPE__ .work-panel {
-  background-color: var(--ct-panel);
-}
 __SCOPE__ .work-panel:not(.is-maximized) {
   border-inline-start: 1px solid var(--ct-line);
 }
@@ -175,6 +172,10 @@ __SCOPE__ :is(.dock, .todo-dock, .asktool-card, .turn-changes-card, .mode-run-ba
   background-color: var(--ct-panel);
   border-color: var(--ct-line);
   border-radius: var(--ct-r-panel);
+}
+/* The composer stack already frames its asktool card with a shadow. */
+__SCOPE__ :is(.turn-changes-card, .asktool-card:not(.composer-stack > *)) {
+  border: 1px solid var(--ct-line);
 }
 __SCOPE__ :is(.permission-card, .tool-row, .review-change-card, .subagent-topology-node) {
   border-color: var(--ct-line);
