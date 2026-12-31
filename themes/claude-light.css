@@ -1,4 +1,4 @@
-/* Claude Theme 1.2.2 light
+/* Claude Theme 1.2.3 light
  * Caho1/open-claude-ui@2834bc158a4849f21c97cbb2e0b10525f6e646f1 MIT
  * No embedded fonts: typography uses host/system families.
  * scripts/build.mjs
@@ -33,12 +33,15 @@
   --ct-primary-fill: #0b0b0b;
   --ct-primary-hover: #2c2c2a;
   --ct-on-primary: #fff;
-  --ct-link: #184e95;
+  --ct-danger-fill: #b93535;
+  --ct-danger-hover: #a32c2c;
+  --ct-on-danger: #fff;
+  --ct-link: #184f95;
   --ct-model-check-highlight: #2a78d6;
-  --ct-selection-tint: #184e95;
+  --ct-selection-tint: #184f95;
   --ct-inline-ink: #8e2626;
   --ct-context-ink: #525252;
-  --ct-context-ring: #1f66a5;
+  --ct-context-ring: var(--ct-muted);
   --ct-thinking-ink: #bd562f;
   --ct-brand: #d97757;
   --ct-brand-action: #c6613f;
@@ -51,7 +54,7 @@
   --ct-good: #006300;
   --ct-warn: #734500;
   --ct-bad: #8e2626;
-  --ct-info: #184e95;
+  --ct-info: #184f95;
   --ct-purple: #4a3aa7;
   --ct-shadow-card: 0 1px 2px rgb(11 11 11 / 6%), 0 2px 8px rgb(11 11 11 / 8%);
   --ct-shadow-menu: 0 8px 24px #0000001f, 0 2px 6px #00000014;
@@ -66,12 +69,12 @@
   --ct-font-reading: "Source Serif 4", "Newsreader", "Literata", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   --ct-font-mono: "Cascadia Code", ui-monospace, "SFMono-Regular", Consolas, "Microsoft YaHei UI", monospace;
   --ct-ui: calc(14px * var(--font-scale, 1));
-  --ct-prose: calc(15px * var(--font-scale, 1));
+  --ct-prose: calc(15px * var(--font-scale-reply, var(--font-scale, 1)));
   --ct-label: calc(12px * var(--font-scale, 1));
-  --ct-fenced-code: calc(13px * var(--font-scale, 1));
+  --ct-fenced-code: calc(13px * var(--font-scale-reply, var(--font-scale, 1)));
   --ct-leading-ui: calc(20px * var(--font-scale, 1));
   --ct-leading-prose: 1.4;
-  --ct-leading-fenced-code: calc(19px * var(--font-scale, 1));
+  --ct-leading-fenced-code: calc(19px * var(--font-scale-reply, var(--font-scale, 1)));
   --ct-weight-regular: 400;
   --ct-weight-control: 500;
   --ct-weight-heading: 600;
@@ -95,8 +98,10 @@
   --ds-sidebar-glass-tint: var(--ct-sidebar);
   --ds-sidebar-glass-sheen-top: transparent;
   --ds-sidebar-glass-sheen-bottom: transparent;
-  --ds-bg-dock: var(--ct-panel);
-  --ds-bg-dock-raised: var(--ct-panel);
+  --ds-bg-dock: var(--ct-inset);
+  --ds-bg-dock-raised: var(--ct-elevated);
+  --ds-work-panel-card: var(--ct-editor);
+  --ds-work-panel-card-shadow: var(--ct-shadow-card);
   --ds-bg-elevated: var(--ct-elevated);
   --ds-bg-elevated-opaque: var(--ct-elevated);
   --ds-bg-elevated-primary: var(--ct-elevated);
@@ -109,17 +114,17 @@
   --ds-text-primary: var(--ct-ink);
   --ds-text-secondary: var(--ct-secondary);
   --ds-text-muted: var(--ct-muted);
-  --ds-text-faint: var(--ct-faint);
+  --ds-text-faint: var(--ct-muted);
   --ds-placeholder-ink: var(--ct-muted);
   --ds-border-default: var(--ct-line);
   --ds-border-subtle: var(--ct-line-subtle);
   --ds-border-strong: var(--ct-line-strong);
-  --ds-elevation-stroke: var(--ct-line);
+  --ds-elevation-stroke: 0 0 0 .5px var(--ct-line);
   --ds-accent: var(--ct-ink);
   --ds-accent-hover: var(--ct-secondary);
   --ds-accent-soft: var(--ct-focus);
   --ds-accent-foreground: var(--ct-canvas);
-  --ds-focus: var(--ct-focus);
+  --ds-focus: var(--ct-focus-accent);
   --ds-success: var(--ct-good);
   --ds-warning: var(--ct-warn);
   --ds-error: var(--ct-bad);
@@ -195,7 +200,14 @@
   color: var(--ct-ink);
 }& :is(.composer-mode-chip-label,.mode-chip > span){
   font-weight: var(--ct-weight-control);
-}& .composer-model-thinking-chip{&{
+}& button:is(.mode-chip,.composer-mode-chip,.composer-model-thinking-chip){
+  border-radius: var(--ct-r-control) !important;
+}& :is(.mode-chip,.composer-mode-chip,.composer-model-thinking-chip):is(.active,[aria-expanded="true"]):not(:disabled,[aria-disabled="true"]){
+  --ds-bg-hover: var(--ds-bg-active);
+  background-color: var(--ds-bg-active);
+}& .context-inspector[data-open="true"] .context-inspector-trigger{
+  background-color: color-mix(in oklab, currentColor 12%, transparent);
+}}& .composer-shell .stop-btn{ border-radius: var(--ct-r-control); }& .composer-toolbar{& .composer-model-thinking-chip{&{
   height: auto;
   min-height: 28px;
 }& .composer-model-thinking-level{
@@ -206,7 +218,11 @@
   background: none;
   padding: 1px 0;
   border-radius: 0;
-}}}& .composer-thinking-rail{
+}}& .composer-model-thinking-chip:hover:not(:disabled,[aria-disabled="true"]) .composer-model-thinking-level{
+  color: color-mix(in oklab, var(--ct-thinking-ink) 75%, var(--ct-ink));
+}& .composer-model-thinking-chip:is(.active,[aria-expanded="true"]):not(:disabled,[aria-disabled="true"]) .composer-model-thinking-level{
+  color: color-mix(in oklab, var(--ct-thinking-ink) 65%, var(--ct-ink));
+}}& .composer-thinking-rail{
   background: var(--ct-inset);
 }& .composer-thinking-thumb{
   background: var(--ct-elevated);
@@ -214,11 +230,19 @@
   box-shadow: var(--ct-segment-thumb-shadow);
 }& .composer-thinking-tick.active{
   color: var(--ct-thinking-ink);
-}& .context-inspector:not([data-level="warning"],[data-level="critical"]){&{
+}& .context-inspector:not([data-level="caution"],[data-level="warning"],[data-level="critical"]){&{
   color: var(--ct-context-ink);
 }& .context-inspector-ring-progress{
   stroke: var(--ct-context-ring);
-}}& .composer-right .context-inspector-ring-value{
+}}& .context-inspector[data-level="caution"]:is(:hover,[data-open="true"]) .context-inspector-trigger{
+  color: color-mix(in oklab, var(--ds-caution) 75%, var(--ct-ink));
+}& .context-inspector[data-level="warning"]:is(:hover,[data-open="true"]) .context-inspector-trigger{
+  color: color-mix(in oklab, var(--ct-warn) 75%, var(--ct-ink));
+}& .context-inspector[data-level="critical"]:is(:hover,[data-open="true"]) .context-inspector-trigger{
+  color: color-mix(in oklab, var(--ct-bad) 75%, var(--ct-ink));
+}& .context-inspector:is([data-level="caution"],[data-level="warning"],[data-level="critical"]) .context-inspector-ring-progress{
+  stroke: currentColor;
+}& .composer-right .context-inspector-ring-value{
   min-inline-size: 4ch;
   text-align: right;
   font-size: var(--ct-ui);
@@ -235,9 +259,11 @@
   background-color: var(--ds-send-disabled-bg);
   color: var(--ds-send-disabled-fg);
 }}@container composer-stack (max-width: 384px){& .composer-input-wrap{ padding-inline: 10px; }& .composer-toolbar{ padding-inline: 6px; }}& .prose-chat{
-  font: var(--ct-weight-regular) var(--ct-prose)/var(--ct-leading-prose) var(--ct-font-reading);
+  font: var(--ct-weight-regular) var(--ct-prose)/var(--ct-leading-prose) var(--font-reply, var(--ct-font-reading));
   color: var(--ct-ink);
-}& .prose-chat:lang(zh){ line-height: 1.55; }& .prose-chat{& :is(b,strong){ font-weight: var(--ct-weight-heading); }& :is(h1,h2,h3,h4,h5,h6){
+}&:not([style*="--font-reply:"]) .prose-chat{
+  font-family: var(--ct-font-reading);
+}& .prose-chat ol > li::marker,& .code-block-lang{ color: var(--ct-muted); }& .prose-chat hr{ border-top: 1px solid var(--ct-line); }& .prose-chat:lang(zh){ line-height: 1.55; }& .prose-chat{& :is(b,strong){ font-weight: var(--ct-weight-heading); }& :is(h1,h2,h3,h4,h5,h6){
   font-family: inherit;
   color: var(--ct-ink);
   font-weight: var(--ct-weight-heading);
@@ -259,7 +285,7 @@
   border-radius: var(--ct-r-message);
   padding: 12px 16px;
 }& .message-user-text{ color: var(--ct-ink); }}& .message-row.assistant .message-bubble{ background: transparent; }& :is(.prose-chat,.thinking-prose) :not(pre) > code:not(pre code){
-  font: .9em/1 var(--ct-font-mono);
+  font: .9em/1 var(--font-mono, var(--ct-font-mono));
   color: var(--ct-inline-ink);
   background: var(--ct-hover);
   border: 0;
@@ -280,13 +306,21 @@
   background-color: transparent;
   border-color: var(--ct-line-subtle);
 }& .code-block :is(pre,code){
-  font-family: var(--ct-font-mono);
+  font-family: var(--font-mono, var(--ct-font-mono));
 }& :is(.prose-chat,.thinking-prose) .code-block pre{&,& code{
   font-size: var(--ct-fenced-code);
   line-height: var(--ct-leading-fenced-code);
 }}& .prose-chat{& .table-wrap{ border: .8px solid var(--ct-line); }& :is(th,td){ border-color: var(--ct-line); }& th{ background-color: var(--ct-hover); font-weight: bold; }& img{ border-radius: var(--ct-r-control); }}& :is(.prose-chat,.thinking-prose) ::selection{
   color: var(--ct-ink);
   background: color-mix(in srgb, var(--ct-selection-tint) 22%, var(--ct-canvas));
+}& .oauth-link,& .chat-code-link:is(:hover,:focus-visible) code,& .chat-text-link:is(:hover,:focus-visible),& .tool-row-summary.linked:hover{
+  color: var(--ct-link);
+  text-decoration-color: currentColor;
+}& ::highlight(transcript-search),& .transcript-search-source-match,& .search-message-snippet .search-hit{
+  color: var(--ct-ink);
+  background-color: color-mix(in srgb, var(--ct-selection-tint) 20%, transparent);
+}& .transcript-search-source-match{
+  outline-color: var(--ct-focus-accent);
 }& :is(.sidebar-surface,.settings-nav){
   background: var(--ct-sidebar);
   border-inline-end: 1px solid var(--ct-line);
@@ -297,7 +331,19 @@
 }& :is(.thread-item.active,.thread-item.selected,.sidebar-primary-item.active,.footer-settings.active,.settings-nav-item.active){
   background-color: var(--ct-ghost-selected);
   color: var(--ct-ink);
-}& :is(.thread-item-meta,.thread-item-last-reply,.thread-item-worktree){ color: var(--ct-muted); }& :is(.context-menu,.home-project-switcher-menu,.composer-model-menu,.composer-mode-menu,.composer-permission-menu,.composer-model-thinking-menu,.composer-autocomplete,.settings-theme-menu,.settings-menu-select-menu,.turn-usage-popover,.sidebar-floating-menu,.sidebar-submenu){
+}& :is(.thread-item-meta,.thread-item-last-reply,.thread-item-worktree){ color: var(--ct-muted); }& .thread-item:is(.active,.selected) :is(.thread-item-meta,.thread-item-last-reply,.thread-item-project,.thread-item-source,.thread-item-worktree),& .settings-language-option.is-current .settings-language-option-english,& .settings-theme-option.is-current .settings-theme-option-hint,& .asktool-option:is(.selected,:hover) .asktool-option-description{
+  color: var(--ct-secondary);
+}& .thread-item:is(.active,.selected) .thread-item-worktree{& > .badge-warning{
+  color: color-mix(in oklab, var(--ct-warn) 65%, var(--ct-ink));
+}& > .badge-error{
+  color: color-mix(in oklab, var(--ct-bad) 65%, var(--ct-ink));
+}}& .session-context-surface{ box-shadow: var(--ct-shadow-menu); }& :is(.composer-plus-menu,.composer-expert-hover-card):not(.stable-example *){
+  background: var(--ct-elevated);
+  border-radius: var(--ct-r-panel);
+  box-shadow: var(--ct-shadow-menu);
+}& .composer-expert-chip.is-unavailable{
+  color: color-mix(in oklab, var(--ct-bad) 75%, var(--ct-ink));
+}& :is(.context-menu,.home-project-switcher-menu,.composer-model-menu,.composer-mode-menu,.composer-permission-menu,.composer-model-thinking-menu,.composer-autocomplete,.settings-theme-menu,.settings-menu-select-menu,.turn-usage-popover,.sidebar-floating-menu,.sidebar-submenu){
   background: var(--ct-elevated);
   border-color: var(--ct-line);
   border-radius: var(--ct-r-panel);
@@ -311,6 +357,12 @@
 }& :is(.composer-model-option[aria-checked="true"]:not(:where(.composer-model-menu .composer-model-option:has(.composer-model-check))),.settings-menu-select-option[aria-selected="true"],.settings-theme-option.is-current,.settings-language-option.is-current,.settings-font-item.active):not(:disabled,[aria-disabled="true"]){
   color: var(--ct-ink);
   background-color: var(--ct-ghost-selected);
+}& .composer-model-row[data-adjustable]:hover:not(.stable-example *) > .composer-model-option{
+  background-color: transparent;
+}& .composer-model-row[data-adjustable]:not(.stable-example *) :is(.composer-model-option-provider,.composer-model-option-ctx){
+  --ds-text-faint: var(--ct-secondary);
+}& :is(.home-project-switcher-item,.settings-font-item,.settings-language-option,.settings-theme-option,.settings-menu-select-option) > svg:last-child,& :is(.provider-service-option-check,.model-default-option-check,.sidebar-sort-check),& .scope-compact-option > svg:last-child{
+  color: var(--ct-model-check-highlight);
 }& .composer-model-menu{& .composer-model-check{
   --ds-accent: var(--ct-focus-accent);
 }& .composer-model-option:is(:hover,:focus-visible,.kb-active) .composer-model-check{
@@ -386,12 +438,34 @@
 }& .message-output-notice{
   border-radius: var(--ct-r-control);
   border-color: var(--ct-line);
-}& :is(.dock,.todo-dock,.asktool-card,.turn-changes-card,.mode-run-bar){
+}& :is(.turn-changes-card,.asktool-card){
   background-color: var(--ct-panel);
-  border-color: var(--ct-line);
-  border-radius: var(--ct-r-panel);
-}& :is(.turn-changes-card,.asktool-card:not(.composer-stack > *)){
   border: 1px solid var(--ct-line);
+  border-radius: var(--ct-r-panel);
+}& .composer-stack{& > :is(.dock,.todo-dock,.mode-run-bar,.goal-bar,.plan-approval-bar,.asktool-card,.composer-queued-prompt,.composer-directory-drop),& > .composer-queued-prompts > .composer-queued-prompt{
+  background-color: var(--ct-panel);
+  border-radius: var(--ct-r-panel);
+  border: 1px solid var(--ct-line);
+  box-shadow: none;
+}& .composer-queued-prompt[data-priority="true"]{
+  box-shadow: inset 2px 0 0 var(--ds-accent);
+}& .dock-tablist{
+  background-color: var(--ct-hover);
+  border-radius: var(--ct-r-control);
+}& .dock-tab{ border-radius: var(--ct-r-control); }& .dock-tab:hover:not(.is-active){
+  background-color: var(--ct-ghost-hover);
+}& .dock-tab.is-active{
+  background-color: var(--ct-segment-thumb);
+  box-shadow: var(--ct-segment-thumb-shadow);
+  color: var(--ct-ink);
+}& .dock .task-row[data-expanded="true"]{
+  background-color: var(--ct-selected);
+}}& .composer-stack .dock .task-row[data-expanded="true"] .task-meta,& .scheduled-task.is-selected :is(.scheduled-task-cadence,.scheduled-task-last.is-empty),& .scheduled-run.is-selected .scheduled-run-meta,& .scheduled-task-paused,& .diff-line:is(.add,.del) .review-line-number{
+  color: var(--ct-secondary);
+}& .scheduled-task-last.is-completed,& .plugins-tag.is-update,& .diff-line.add .diff-line-sign{
+  color: color-mix(in oklab, var(--ct-good) 70%, var(--ct-ink));
+}& .computer-use-indicator{ --text-muted: var(--ct-muted); }& .computer-use-status-error{ --danger: var(--ct-bad); }& .computer-use-permission-button:hover:not(:disabled){
+  color: color-mix(in oklab, var(--ct-warn) 75%, var(--ct-ink));
 }& :is(.permission-card,.tool-row,.review-change-card,.subagent-topology-node){
   border-color: var(--ct-line);
   border-radius: var(--ct-r-control);
@@ -410,11 +484,23 @@
   border-radius: var(--ct-r-control);
 }& :is(.btn,.settings-text-action,.settings-theme-trigger,.settings-language-trigger,.settings-font-trigger,.settings-menu-select-trigger,.settings-pill-select,.settings-segment-item,.plugins-sort-btn){
   font-weight: var(--ct-weight-control);
-}& :is(.btn.primary,.btn-primary):not(.send-btn,.stop-btn,:disabled,[aria-disabled="true"]){
+}& :is(.btn.primary,.btn-primary):not(.send-btn,.stop-btn,.project-delete-dialog-confirm,:disabled,[aria-disabled="true"]){
   background-color: var(--ct-primary-fill);
   color: var(--ct-on-primary);
-}& :is(.btn.primary,.btn-primary):hover:not(.send-btn,.stop-btn,:disabled,[aria-disabled="true"]){
+}& :is(.btn.primary,.btn-primary):hover:not(.send-btn,.stop-btn,.project-delete-dialog-confirm,:disabled,[aria-disabled="true"]){
   background-color: var(--ct-primary-hover);
+}& .project-delete-dialog-confirm{
+  background-color: var(--ct-danger-fill);
+  color: var(--ct-on-danger);
+}& .project-delete-dialog-confirm:hover:not(:disabled,[aria-disabled="true"]){
+  background-color: var(--ct-danger-hover);
+}& :is(.mcpm-page-btn,.sklm-page-btn).is-active{
+  background-color: var(--ds-accent);
+  color: var(--ds-accent-foreground);
+}&,& input:is([type="checkbox"],[type="range"]){
+  accent-color: var(--ct-control-accent);
+}& :is(.session-switch-progress,.update-notice-progress,.about-update-progress) > span,& .settings-config-sync-progress-bar-fill,& .plugins-install-bar-fill{
+  background-color: var(--ct-control-accent);
 }& .settings-toggle.on{
   background-color: var(--ct-control-accent);
 }& .settings-toggle.on:hover:not(:disabled,[aria-disabled="true"]){
@@ -422,14 +508,25 @@
 }& .ds-checkbox:is(:checked,:indeterminate){
   background-color: var(--ct-control-accent);
   border-color: var(--ct-control-accent);
-}& .ds-checkbox:checked::after{
+}& .ds-checkbox:checked:not(:indeterminate)::after{
+  border-style: solid;
+  border-width: 0 2px 2px 0;
   border-color: #fff;
 }& .ds-checkbox:indeterminate::after{
   background-color: #fff;
-}& :is(button,input,select,textarea,.settings-toggle,.ds-checkbox):is(:disabled,[aria-disabled="true"]):not(.send-btn,[aria-busy="true"]){
+}& .provider-model-check.checked,& .scope-option.is-on .scope-option-check{
+  background-color: var(--ct-control-accent);
+  color: #fff;
+}& .sidebar-checkbox.checked{
+  background-color: color-mix(in srgb, var(--ct-focus-accent) 10%, transparent);
+  color: var(--ct-link);
+}& :is(button,input,select,textarea,.settings-toggle,.ds-checkbox):is(:disabled,[aria-disabled="true"]):not(.send-btn,[aria-busy="true"],:where(.tool-row-header:disabled,.ui-checkbox > input:disabled)){
   opacity: .4;
   cursor: default;
-}& :is(button,a[href],summary,[tabindex="0"]):focus-visible{
+}& .ui-checkbox:has(> input:disabled){ opacity: .4; }& .ui-checkbox > input:disabled,& .tool-row-header:disabled{
+  opacity: 1;
+  cursor: default;
+}& :focus-visible{
   outline-color: var(--ct-focus-accent);
 }& :is(.btn,.icon-btn,.send-btn,.stop-btn,.composer-model-thinking-chip,.composer-mode-chip,.mode-chip,.context-inspector-trigger,.settings-toggle,.ds-checkbox,.settings-theme-trigger,.settings-language-trigger,.settings-font-trigger,.settings-menu-select-trigger,.settings-pill-select,.settings-segment-item,.plugins-sort-btn,.settings-text-action):focus-visible,& :is(.prose-chat,.thinking-prose) a[href]:focus-visible{
   box-shadow: var(--ct-field-focus-shadow);
@@ -476,14 +573,14 @@
     border-radius: var(--ct-r-panel) var(--ct-r-panel) 0 0;
     outline: 2px solid var(--ct-focus-accent);
     outline-offset: -2px;
-  }}@media (prefers-reduced-motion: reduce){& .composer-shell{ transition: none; }}@media (forced-colors: active){&{
+  }}@media (prefers-reduced-motion: reduce){& .composer-shell{ transition: none; }& .session-switch-progress > span{ opacity: 1; }}@media (forced-colors: active){&{
     --ct-field-focus-outline: Highlight;
     --ct-field-focus-shadow: none;
   }& :is(.composer-toolbar .composer-model-thinking-chip .composer-model-thinking-level,.composer-thinking-tick.active){
     color: Highlight !important;
-  }& .context-inspector:not([data-level="warning"],[data-level="critical"]) .context-inspector-ring-progress{
+  }& .context-inspector:not([data-level="caution"],[data-level="warning"],[data-level="critical"]) .context-inspector-ring-progress{
     stroke: Highlight;
-  }& :is(.composer-shell,.code-block,.permission-card,.chat-error-notice,.toast){
+  }& .prose-chat hr{ border-color: CanvasText; }& :is(.composer-shell,.code-block,.permission-card,.chat-error-notice,.toast){
     border: 1px solid CanvasText;
     box-shadow: none;
   }& :is(.settings-search-wrap,.service-chooser-search,.provider-service-search,.model-default-search,.provider-models-search-wrap,.provider-chosen-search-wrap):focus-within,& :is(.field-input,.field-textarea,.field-select):focus:not(:disabled,[aria-disabled="true"],[readonly],.scheduled-instruction-input){

@@ -12,8 +12,8 @@
 
 ## 说明
 
-- **轻量兼容**：面向 PI-Desktop **0.24.0**（清单声明 `>= 0.20.1`），以宿主原生主题变量为主，保持轻量并兼容宿主交互；支持 `prefers-reduced-motion`、`prefers-contrast: more` 与 `forced-colors: active`。
-- **零依赖字体**：不内嵌字体、不联网请求。正文优先使用本机已安装的开源衬线（`Source Serif 4` / `Newsreader` / `Literata` 与 `Noto Serif SC` / `Source Han Serif SC`），未安装时自动回落至系统衬线。
+- **轻量兼容**：面向 PI-Desktop **0.25.2**（清单声明 `>= 0.20.1`），以宿主原生主题变量为主，保持轻量并兼容宿主交互；主按钮与列表选中态保持中性黑白、交互控件（焦点环/复选框/勾号/链接/进度条/搜索高亮）统一为交互蓝、品牌发送与推理等级保留克制陶土色。不逐页覆写宿主次级私有页面，以控制长期维护成本。支持 `prefers-reduced-motion`、`prefers-contrast: more` 与 `forced-colors: active`。
+- **零依赖字体**：不内嵌字体、不联网请求。当宿主未自定义正文字体或等宽字体时，正文优先使用本机已安装的开源衬线（`Source Serif 4` / `Newsreader` / `Literata` 与 `Noto Serif SC` / `Source Han Serif SC`）并自动回落至系统衬线；若你在宿主设置中指定了字体或字号比例，主题会自动让位给宿主设置。
 
 ## 构建
 

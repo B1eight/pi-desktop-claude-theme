@@ -5,12 +5,33 @@ __SCOPE__ :is(.icon-btn, .btn, .settings-menu-select-trigger, .settings-theme-tr
 __SCOPE__ :is(.btn, .settings-text-action, .settings-theme-trigger, .settings-language-trigger, .settings-font-trigger, .settings-menu-select-trigger, .settings-pill-select, .settings-segment-item, .plugins-sort-btn) {
   font-weight: var(--ct-weight-control);
 }
-__SCOPE__ :is(.btn.primary, .btn-primary):not(.send-btn, .stop-btn, :disabled, [aria-disabled="true"]) {
+__SCOPE__ :is(.btn.primary, .btn-primary):not(.send-btn, .stop-btn, .project-delete-dialog-confirm, :disabled, [aria-disabled="true"]) {
   background-color: var(--ct-primary-fill);
   color: var(--ct-on-primary);
 }
-__SCOPE__ :is(.btn.primary, .btn-primary):hover:not(.send-btn, .stop-btn, :disabled, [aria-disabled="true"]) {
+__SCOPE__ :is(.btn.primary, .btn-primary):hover:not(.send-btn, .stop-btn, .project-delete-dialog-confirm, :disabled, [aria-disabled="true"]) {
   background-color: var(--ct-primary-hover);
+}
+__SCOPE__ .project-delete-dialog-confirm {
+  background-color: var(--ct-danger-fill);
+  color: var(--ct-on-danger);
+}
+__SCOPE__ .project-delete-dialog-confirm:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--ct-danger-hover);
+}
+__SCOPE__ :is(.mcpm-page-btn, .sklm-page-btn).is-active {
+  background-color: var(--ds-accent);
+  color: var(--ds-accent-foreground);
+}
+/* PI also specifies accent-color directly on task, settings and provider inputs. */
+__SCOPE__,
+__SCOPE__ input:is([type="checkbox"], [type="range"]) {
+  accent-color: var(--ct-control-accent);
+}
+__SCOPE__ :is(.session-switch-progress, .update-notice-progress, .about-update-progress) > span,
+__SCOPE__ .settings-config-sync-progress-bar-fill,
+__SCOPE__ .plugins-install-bar-fill {
+  background-color: var(--ct-control-accent);
 }
 /* Switches and checkboxes align to Claude accent fill with pure-white indicators. */
 __SCOPE__ .settings-toggle.on {
@@ -23,19 +44,37 @@ __SCOPE__ .ds-checkbox:is(:checked, :indeterminate) {
   background-color: var(--ct-control-accent);
   border-color: var(--ct-control-accent);
 }
-__SCOPE__ .ds-checkbox:checked::after {
+__SCOPE__ .ds-checkbox:checked:not(:indeterminate)::after {
+  border-style: solid;
+  border-width: 0 2px 2px 0;
   border-color: #fff;
 }
 __SCOPE__ .ds-checkbox:indeterminate::after {
   background-color: #fff;
 }
+__SCOPE__ .provider-model-check.checked,
+__SCOPE__ .scope-option.is-on .scope-option-check {
+  background-color: var(--ct-control-accent);
+  color: #fff;
+}
+__SCOPE__ .sidebar-checkbox.checked {
+  background-color: color-mix(in srgb, var(--ct-focus-accent) 10%, transparent);
+  color: var(--ct-link);
+}
 /* Quiet disabled affordance matching CDS --cds-opacity-disabled (0.4) and default cursor. */
-__SCOPE__ :is(button, input, select, textarea, .settings-toggle, .ds-checkbox):is(:disabled, [aria-disabled="true"]):not(.send-btn, [aria-busy="true"]) {
+__SCOPE__ :is(button, input, select, textarea, .settings-toggle, .ds-checkbox):is(:disabled, [aria-disabled="true"]):not(.send-btn, [aria-busy="true"], :where(.tool-row-header:disabled, .ui-checkbox > input:disabled)) {
   opacity: .4;
   cursor: default;
 }
+__SCOPE__ .ui-checkbox:has(> input:disabled) { opacity: .4; }
+/* PI also dims disabled inputs and buttons at the element level. */
+__SCOPE__ .ui-checkbox > input:disabled,
+__SCOPE__ .tool-row-header:disabled {
+  opacity: 1;
+  cursor: default;
+}
 /* Keyboard-only focus rings on interactive controls (never triggered by clicking inputs). */
-__SCOPE__ :is(button, a[href], summary, [tabindex="0"]):focus-visible {
+__SCOPE__ :focus-visible {
   outline-color: var(--ct-focus-accent);
 }
 __SCOPE__ :is(.btn, .icon-btn, .send-btn, .stop-btn, .composer-model-thinking-chip, .composer-mode-chip, .mode-chip, .context-inspector-trigger, .settings-toggle, .ds-checkbox, .settings-theme-trigger, .settings-language-trigger, .settings-font-trigger, .settings-menu-select-trigger, .settings-pill-select, .settings-segment-item, .plugins-sort-btn, .settings-text-action):focus-visible,
@@ -112,6 +151,7 @@ __SCOPE__ .composer-input:focus-visible { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   __SCOPE__ .composer-shell { transition: none; }
+  __SCOPE__ .session-switch-progress > span { opacity: 1; }
 }
 @media (forced-colors: active) {
   __SCOPE__ {
@@ -121,9 +161,10 @@ __SCOPE__ .composer-input:focus-visible { outline: none; }
   __SCOPE__ :is(.composer-toolbar .composer-model-thinking-chip .composer-model-thinking-level, .composer-thinking-tick.active) {
     color: Highlight !important;
   }
-  __SCOPE__ .context-inspector:not([data-level="warning"], [data-level="critical"]) .context-inspector-ring-progress {
+  __SCOPE__ .context-inspector:not([data-level="caution"], [data-level="warning"], [data-level="critical"]) .context-inspector-ring-progress {
     stroke: Highlight;
   }
+  __SCOPE__ .prose-chat hr { border-color: CanvasText; }
   __SCOPE__ :is(.composer-shell, .code-block, .permission-card, .chat-error-notice, .toast) {
     border: 1px solid CanvasText;
     box-shadow: none;

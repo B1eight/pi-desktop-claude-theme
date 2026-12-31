@@ -29,12 +29,15 @@ __SCOPE__ {
   --ct-primary-fill: #0b0b0b;
   --ct-primary-hover: #2c2c2a;
   --ct-on-primary: #fff;
-  --ct-link: #184e95;
+  --ct-danger-fill: #b93535;
+  --ct-danger-hover: #a32c2c;
+  --ct-on-danger: #fff;
+  --ct-link: #184f95;
   --ct-model-check-highlight: #2a78d6;
-  --ct-selection-tint: #184e95;
+  --ct-selection-tint: #184f95;
   --ct-inline-ink: #8e2626;
   --ct-context-ink: #525252;
-  --ct-context-ring: #1f66a5;
+  --ct-context-ring: var(--ct-muted);
   --ct-thinking-ink: #bd562f;
   --ct-brand: #d97757;
   --ct-brand-action: #c6613f;
@@ -47,7 +50,7 @@ __SCOPE__ {
   --ct-good: #006300;
   --ct-warn: #734500;
   --ct-bad: #8e2626;
-  --ct-info: #184e95;
+  --ct-info: #184f95;
   --ct-purple: #4a3aa7;
   --ct-shadow-card: 0 1px 2px rgb(11 11 11 / 6%), 0 2px 8px rgb(11 11 11 / 8%);
   --ct-shadow-menu: 0 8px 24px #0000001f, 0 2px 6px #00000014;

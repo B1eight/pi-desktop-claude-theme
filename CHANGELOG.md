@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.3
+
+- **宿主 `0.25.2` 兼容与工作面板层次**：补齐 `--ds-work-panel-card`、`--ds-work-panel-card-shadow` 与 `--ds-bg-dock` / `--ds-bg-dock-raised` 分层令牌，区分工作面板底槽、抬升区与卡片层；同步更新 `--ds-elevation-stroke` 与 `--ds-text-faint` 映射，并将上下文用量环未达警戒档的颜色回归中性灰。
+- **色阶收口与交互角色分工**：浅/深色 `palette` 收敛至纯 `--cds-*` 基准色阶，修正深色 `--ct-good`（`#73cb6d`）、浅/深色 `--ct-link` / `--ct-info` / `--ct-selection-tint` 与危险确认按钮（`.project-delete-dialog-confirm`）独立配色；保留中性黑白主按钮、翻页激活态、侧栏选中态、多选左竖条与项目激活圆点，将 `--ds-focus`、原生 `accent-color`、全局 `:focus-visible`、3 类复选框（`.provider-model-check`、`.scope-option-check`、`.sidebar-checkbox`）、菜单/排序勾号、链接悬停、5 处进度条与会话搜索高亮统一至 Claude 交互蓝系。
+- **排版、输入区与状态细节修复**：正文与围栏代码块优先跟随宿主 `--font-reply`、`--font-mono` 与 `--font-scale-reply`（未自定义时默认衬线阅读体与等宽代码体）；补齐 `.prose-chat` 分割线、`ol` 序号色、`--ds-text-faint` 对比度及强制色规则；补齐作曲器栈附件 1px 细边框、工具栏按钮圆角与激活底色、推理等级悬停/激活色、上下文 `caution` 档位、侧栏选中态徽标与可调模型行对比度；修复减弱动效下 `.session-switch-progress > span` 降透明导致的低对比度与 `.ui-checkbox` / `.tool-row-header:disabled` 双层透明叠加。
+- **边界与验收**：遵循纯声明式低维护边界，不逐页覆写宿主次级私有页面（如定时任务、插件市场卡片细节等）；已在 PI-Desktop `0.25.2` 完成真机安装与半小时使用体验。
+
 ## 1.2.2
 
 - **浅/深色轻表面与内嵌卡片层次修复**：新增 `--ct-tile`（浅/深 `3.5%` 柔和叠色）驱动 `--ds-tile`，恢复对话底部用量胶囊（`.turn-usage-capsule`）及无边框轻表面的可辨底色，消除浅色白底上的隐身割裂感；为对话流中的「本轮改动」卡片（`.turn-changes-card`）与非输入区直属 `.asktool-card` 补齐 `1px` 细边框。

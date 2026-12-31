@@ -15,6 +15,28 @@ __SCOPE__ :is(.thread-item.active, .thread-item.selected, .sidebar-primary-item.
 }
 __SCOPE__ :is(.thread-item-meta, .thread-item-last-reply, .thread-item-worktree) { color: var(--ct-muted); }
 
+__SCOPE__ .thread-item:is(.active, .selected) :is(.thread-item-meta, .thread-item-last-reply, .thread-item-project, .thread-item-source, .thread-item-worktree),
+__SCOPE__ .settings-language-option.is-current .settings-language-option-english,
+__SCOPE__ .settings-theme-option.is-current .settings-theme-option-hint,
+__SCOPE__ .asktool-option:is(.selected, :hover) .asktool-option-description {
+  color: var(--ct-secondary);
+}
+__SCOPE__ .thread-item:is(.active, .selected) .thread-item-worktree > .badge-warning {
+  color: color-mix(in oklab, var(--ct-warn) 65%, var(--ct-ink));
+}
+__SCOPE__ .thread-item:is(.active, .selected) .thread-item-worktree > .badge-error {
+  color: color-mix(in oklab, var(--ct-bad) 65%, var(--ct-ink));
+}
+
+__SCOPE__ .session-context-surface { box-shadow: var(--ct-shadow-menu); }
+__SCOPE__ :is(.composer-plus-menu, .composer-expert-hover-card):not(.stable-example *) {
+  background: var(--ct-elevated);
+  border-radius: var(--ct-r-panel);
+  box-shadow: var(--ct-shadow-menu);
+}
+__SCOPE__ .composer-expert-chip.is-unavailable {
+  color: color-mix(in oklab, var(--ct-bad) 75%, var(--ct-ink));
+}
 __SCOPE__ :is(.context-menu, .home-project-switcher-menu, .composer-model-menu, .composer-mode-menu, .composer-permission-menu, .composer-model-thinking-menu, .composer-autocomplete, .settings-theme-menu, .settings-menu-select-menu, .turn-usage-popover, .sidebar-floating-menu, .sidebar-submenu) {
   background: var(--ct-elevated);
   border-color: var(--ct-line);
@@ -36,6 +58,19 @@ __SCOPE__ :is(.settings-theme-option, .settings-language-option, .settings-menu-
 __SCOPE__ :is(.composer-model-option[aria-checked="true"]:not(:where(.composer-model-menu .composer-model-option:has(.composer-model-check))), .settings-menu-select-option[aria-selected="true"], .settings-theme-option.is-current, .settings-language-option.is-current, .settings-font-item.active):not(:disabled, [aria-disabled="true"]) {
   color: var(--ct-ink);
   background-color: var(--ct-ghost-selected);
+}
+/* The adjustable row paints hover and drag. Keep its slider's own states. */
+__SCOPE__ .composer-model-row[data-adjustable]:hover:not(.stable-example *) > .composer-model-option {
+  background-color: transparent;
+}
+__SCOPE__ .composer-model-row[data-adjustable]:not(.stable-example *) :is(.composer-model-option-provider, .composer-model-option-ctx) {
+  --ds-text-faint: var(--ct-secondary);
+}
+/* These five rows end in a check SVG only when selected. Leave leading icons alone. */
+__SCOPE__ :is(.home-project-switcher-item, .settings-font-item, .settings-language-option, .settings-theme-option, .settings-menu-select-option) > svg:last-child,
+__SCOPE__ :is(.provider-service-option-check, .model-default-option-check, .sidebar-sort-check),
+__SCOPE__ .scope-compact-option > svg:last-child {
+  color: var(--ct-model-check-highlight);
 }
 /* A checked model uses its native tick. Only hover or keyboard highlight fills the row. */
 __SCOPE__ .composer-model-menu .composer-model-check {
@@ -168,15 +203,57 @@ __SCOPE__ .message-output-notice {
   border-radius: var(--ct-r-control);
   border-color: var(--ct-line);
 }
-__SCOPE__ :is(.dock, .todo-dock, .asktool-card, .turn-changes-card, .mode-run-bar) {
+/* Keep history cards separate from the stack's single-line attachments. */
+__SCOPE__ :is(.turn-changes-card, .asktool-card) {
   background-color: var(--ct-panel);
-  border-color: var(--ct-line);
+  border: 1px solid var(--ct-line);
   border-radius: var(--ct-r-panel);
 }
-/* The composer stack already frames its asktool card with a shadow. */
-__SCOPE__ :is(.turn-changes-card, .asktool-card:not(.composer-stack > *)) {
+__SCOPE__ .composer-stack > :is(.dock, .todo-dock, .mode-run-bar, .goal-bar, .plan-approval-bar, .asktool-card, .composer-queued-prompt, .composer-directory-drop),
+__SCOPE__ .composer-stack > .composer-queued-prompts > .composer-queued-prompt {
+  background-color: var(--ct-panel);
+  border-radius: var(--ct-r-panel);
   border: 1px solid var(--ct-line);
+  box-shadow: none;
 }
+__SCOPE__ .composer-stack .composer-queued-prompt[data-priority="true"] {
+  box-shadow: inset 2px 0 0 var(--ds-accent);
+}
+__SCOPE__ .composer-stack .dock-tablist {
+  background-color: var(--ct-hover);
+  border-radius: var(--ct-r-control);
+}
+__SCOPE__ .composer-stack .dock-tab { border-radius: var(--ct-r-control); }
+__SCOPE__ .composer-stack .dock-tab:hover:not(.is-active) {
+  background-color: var(--ct-ghost-hover);
+}
+__SCOPE__ .composer-stack .dock-tab.is-active {
+  background-color: var(--ct-segment-thumb);
+  box-shadow: var(--ct-segment-thumb-shadow);
+  color: var(--ct-ink);
+}
+__SCOPE__ .composer-stack .dock .task-row[data-expanded="true"] {
+  background-color: var(--ct-selected);
+}
+
+__SCOPE__ .composer-stack .dock .task-row[data-expanded="true"] .task-meta,
+__SCOPE__ .scheduled-task.is-selected :is(.scheduled-task-cadence, .scheduled-task-last.is-empty),
+__SCOPE__ .scheduled-run.is-selected .scheduled-run-meta,
+__SCOPE__ .scheduled-task-paused,
+__SCOPE__ .diff-line:is(.add, .del) .review-line-number {
+  color: var(--ct-secondary);
+}
+__SCOPE__ .scheduled-task-last.is-completed,
+__SCOPE__ .plugins-tag.is-update,
+__SCOPE__ .diff-line.add .diff-line-sign {
+  color: color-mix(in oklab, var(--ct-good) 70%, var(--ct-ink));
+}
+__SCOPE__ .computer-use-indicator { --text-muted: var(--ct-muted); }
+__SCOPE__ .computer-use-status-error { --danger: var(--ct-bad); }
+__SCOPE__ .computer-use-permission-button:hover:not(:disabled) {
+  color: color-mix(in oklab, var(--ct-warn) 75%, var(--ct-ink));
+}
+
 __SCOPE__ :is(.permission-card, .tool-row, .review-change-card, .subagent-topology-node) {
   border-color: var(--ct-line);
   border-radius: var(--ct-r-control);

@@ -8,12 +8,12 @@ __SCOPE__ {
   --ct-font-reading: "Source Serif 4", "Newsreader", "Literata", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
   --ct-font-mono: "Cascadia Code", ui-monospace, "SFMono-Regular", Consolas, "Microsoft YaHei UI", monospace;
   --ct-ui: calc(14px * var(--font-scale, 1));
-  --ct-prose: calc(15px * var(--font-scale, 1));
+  --ct-prose: calc(15px * var(--font-scale-reply, var(--font-scale, 1)));
   --ct-label: calc(12px * var(--font-scale, 1));
-  --ct-fenced-code: calc(13px * var(--font-scale, 1));
+  --ct-fenced-code: calc(13px * var(--font-scale-reply, var(--font-scale, 1)));
   --ct-leading-ui: calc(20px * var(--font-scale, 1));
   --ct-leading-prose: 1.4;
-  --ct-leading-fenced-code: calc(19px * var(--font-scale, 1));
+  --ct-leading-fenced-code: calc(19px * var(--font-scale-reply, var(--font-scale, 1)));
   --ct-weight-regular: 400;
   --ct-weight-control: 500;
   --ct-weight-heading: 600;
@@ -37,8 +37,10 @@ __SCOPE__ {
   --ds-sidebar-glass-tint: var(--ct-sidebar);
   --ds-sidebar-glass-sheen-top: transparent;
   --ds-sidebar-glass-sheen-bottom: transparent;
-  --ds-bg-dock: var(--ct-panel);
-  --ds-bg-dock-raised: var(--ct-panel);
+  --ds-bg-dock: var(--ct-inset);
+  --ds-bg-dock-raised: var(--ct-elevated);
+  --ds-work-panel-card: var(--ct-editor);
+  --ds-work-panel-card-shadow: var(--ct-shadow-card);
   --ds-bg-elevated: var(--ct-elevated);
   --ds-bg-elevated-opaque: var(--ct-elevated);
   --ds-bg-elevated-primary: var(--ct-elevated);
@@ -51,17 +53,17 @@ __SCOPE__ {
   --ds-text-primary: var(--ct-ink);
   --ds-text-secondary: var(--ct-secondary);
   --ds-text-muted: var(--ct-muted);
-  --ds-text-faint: var(--ct-faint);
+  --ds-text-faint: var(--ct-muted);
   --ds-placeholder-ink: var(--ct-muted);
   --ds-border-default: var(--ct-line);
   --ds-border-subtle: var(--ct-line-subtle);
   --ds-border-strong: var(--ct-line-strong);
-  --ds-elevation-stroke: var(--ct-line);
+  --ds-elevation-stroke: 0 0 0 .5px var(--ct-line);
   --ds-accent: var(--ct-ink);
   --ds-accent-hover: var(--ct-secondary);
   --ds-accent-soft: var(--ct-focus);
   --ds-accent-foreground: var(--ct-canvas);
-  --ds-focus: var(--ct-focus);
+  --ds-focus: var(--ct-focus-accent);
   --ds-success: var(--ct-good);
   --ds-warning: var(--ct-warn);
   --ds-error: var(--ct-bad);
@@ -161,6 +163,18 @@ __SCOPE__ .composer-toolbar .composer-mode-chip:hover:not(:disabled, [aria-disab
 __SCOPE__ .composer-toolbar :is(.composer-mode-chip-label, .mode-chip > span) {
   font-weight: var(--ct-weight-control);
 }
+/* Only live buttons need to outrank PI's important pill radii. */
+__SCOPE__ .composer-toolbar button:is(.mode-chip, .composer-mode-chip, .composer-model-thinking-chip) {
+  border-radius: var(--ct-r-control) !important;
+}
+__SCOPE__ .composer-toolbar :is(.mode-chip, .composer-mode-chip, .composer-model-thinking-chip):is(.active, [aria-expanded="true"]):not(:disabled, [aria-disabled="true"]) {
+  --ds-bg-hover: var(--ds-bg-active);
+  background-color: var(--ds-bg-active);
+}
+__SCOPE__ .composer-toolbar .context-inspector[data-open="true"] .context-inspector-trigger {
+  background-color: color-mix(in oklab, currentColor 12%, transparent);
+}
+__SCOPE__ .composer-shell .stop-btn { border-radius: var(--ct-r-control); }
 /* Keep the larger level label inside the trigger at increased font scales. */
 __SCOPE__ .composer-toolbar .composer-model-thinking-chip {
   height: auto;
@@ -175,6 +189,12 @@ __SCOPE__ .composer-toolbar .composer-model-thinking-chip .composer-model-thinki
   padding: 1px 0;
   border-radius: 0;
 }
+__SCOPE__ .composer-toolbar .composer-model-thinking-chip:hover:not(:disabled, [aria-disabled="true"]) .composer-model-thinking-level {
+  color: color-mix(in oklab, var(--ct-thinking-ink) 75%, var(--ct-ink));
+}
+__SCOPE__ .composer-toolbar .composer-model-thinking-chip:is(.active, [aria-expanded="true"]):not(:disabled, [aria-disabled="true"]) .composer-model-thinking-level {
+  color: color-mix(in oklab, var(--ct-thinking-ink) 65%, var(--ct-ink));
+}
 __SCOPE__ .composer-thinking-rail {
   background: var(--ct-inset);
 }
@@ -186,11 +206,24 @@ __SCOPE__ .composer-thinking-thumb {
 __SCOPE__ .composer-thinking-tick.active {
   color: var(--ct-thinking-ink);
 }
-__SCOPE__ .context-inspector:not([data-level="warning"], [data-level="critical"]) {
+__SCOPE__ .context-inspector:not([data-level="caution"], [data-level="warning"], [data-level="critical"]) {
   color: var(--ct-context-ink);
 }
-__SCOPE__ .context-inspector:not([data-level="warning"], [data-level="critical"]) .context-inspector-ring-progress {
+__SCOPE__ .context-inspector:not([data-level="caution"], [data-level="warning"], [data-level="critical"]) .context-inspector-ring-progress {
   stroke: var(--ct-context-ring);
+}
+/* The inspector owns resting warning colors. Only tint its trigger, never the popover. */
+__SCOPE__ .context-inspector[data-level="caution"]:is(:hover, [data-open="true"]) .context-inspector-trigger {
+  color: color-mix(in oklab, var(--ds-caution) 75%, var(--ct-ink));
+}
+__SCOPE__ .context-inspector[data-level="warning"]:is(:hover, [data-open="true"]) .context-inspector-trigger {
+  color: color-mix(in oklab, var(--ct-warn) 75%, var(--ct-ink));
+}
+__SCOPE__ .context-inspector[data-level="critical"]:is(:hover, [data-open="true"]) .context-inspector-trigger {
+  color: color-mix(in oklab, var(--ct-bad) 75%, var(--ct-ink));
+}
+__SCOPE__ .context-inspector:is([data-level="caution"], [data-level="warning"], [data-level="critical"]) .context-inspector-ring-progress {
+  stroke: currentColor;
 }
 __SCOPE__ .composer-right .context-inspector-ring-value {
   min-inline-size: 4ch;
@@ -219,9 +252,15 @@ __SCOPE__ .composer-shell .send-btn:is(:disabled, [aria-disabled="true"]) {
 
 /* Assistant prose is unboxed. The user message is a first neutral fill. */
 __SCOPE__ .prose-chat {
-  font: var(--ct-weight-regular) var(--ct-prose)/var(--ct-leading-prose) var(--ct-font-reading);
+  font: var(--ct-weight-regular) var(--ct-prose)/var(--ct-leading-prose) var(--font-reply, var(--ct-font-reading));
   color: var(--ct-ink);
 }
+__SCOPE__:not([style*="--font-reply:"]) .prose-chat {
+  font-family: var(--ct-font-reading);
+}
+__SCOPE__ .prose-chat ol > li::marker,
+__SCOPE__ .code-block-lang { color: var(--ct-muted); }
+__SCOPE__ .prose-chat hr { border-top: 1px solid var(--ct-line); }
 __SCOPE__ .prose-chat:lang(zh) { line-height: 1.55; }
 /* Match Claude's semantic emphasis without copying its font-specific axes. */
 __SCOPE__ .prose-chat :is(b, strong) { font-weight: var(--ct-weight-heading); }
@@ -260,7 +299,7 @@ __SCOPE__ .message-row.user .message-bubble:not(:has(.message-edit)) {
 __SCOPE__ .message-row.user .message-user-text { color: var(--ct-ink); }
 __SCOPE__ .message-row.assistant .message-bubble { background: transparent; }
 __SCOPE__ :is(.prose-chat, .thinking-prose) :not(pre) > code:not(pre code) {
-  font: .9em/1 var(--ct-font-mono);
+  font: .9em/1 var(--font-mono, var(--ct-font-mono));
   color: var(--ct-inline-ink);
   background: var(--ct-hover);
   border: 0;
@@ -288,7 +327,7 @@ __SCOPE__ .code-block-head {
   border-color: var(--ct-line-subtle);
 }
 __SCOPE__ .code-block :is(pre, code) {
-  font-family: var(--ct-font-mono);
+  font-family: var(--font-mono, var(--ct-font-mono));
 }
 __SCOPE__ :is(.prose-chat, .thinking-prose) .code-block pre,
 __SCOPE__ :is(.prose-chat, .thinking-prose) .code-block pre code {
@@ -302,4 +341,21 @@ __SCOPE__ .prose-chat img { border-radius: var(--ct-r-control); }
 __SCOPE__ :is(.prose-chat, .thinking-prose) ::selection {
   color: var(--ct-ink);
   background: color-mix(in srgb, var(--ct-selection-tint) 22%, var(--ct-canvas));
+}
+
+__SCOPE__ .oauth-link,
+__SCOPE__ .chat-code-link:is(:hover, :focus-visible) code,
+__SCOPE__ .chat-text-link:is(:hover, :focus-visible),
+__SCOPE__ .tool-row-summary.linked:hover {
+  color: var(--ct-link);
+  text-decoration-color: currentColor;
+}
+__SCOPE__ ::highlight(transcript-search),
+__SCOPE__ .transcript-search-source-match,
+__SCOPE__ .search-message-snippet .search-hit {
+  color: var(--ct-ink);
+  background-color: color-mix(in srgb, var(--ct-selection-tint) 20%, transparent);
+}
+__SCOPE__ .transcript-search-source-match {
+  outline-color: var(--ct-focus-accent);
 }
